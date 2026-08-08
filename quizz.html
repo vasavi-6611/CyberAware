@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Quiz</title>
+    <link rel="stylesheet" href="quizz.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            color: #333;
+        }
+        .question {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>📝 Cybersecurity Quiz</h1>
+        <p>Test your cybersecurity knowledge with multiple-choice questions!</p>
+
+        <form id="quiz-form"></form>
+
+        <button id="submit-btn">Submit Answers</button>
+
+        <div id="quiz-result" class="hidden">
+            <h2>Your Score: <span id="score"></span> / 20</h2>
+            <p id="feedback"></p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const quizForm = document.getElementById("quiz-form");
+            const submitBtn = document.getElementById("submit-btn");
+            const resultContainer = document.getElementById("quiz-result");
+            const scoreDisplay = document.getElementById("score");
+            const feedbackDisplay = document.getElementById("feedback");
+
+            const questions = [
+                { question: "What is the strongest type of password?", options: ["123456", "P@ssw0rd", "$tr0ngP@ss!"], answer: "$tr0ngP@ss!" },
+                { question: "What does 2FA stand for?", options: ["Two-Factor Authentication", "Two-Faced Access", "Tech Firewall Authorization"], answer: "Two-Factor Authentication" },
+                { question: "Which is a common phishing attack sign?", options: ["Urgent language", "Official domain", "No links"], answer: "Urgent language" },
+                { question: "What should you do if you receive a suspicious email?", options: ["Click the link", "Report and delete", "Reply to sender"], answer: "Report and delete" },
+                { question: "Which protocol secures website connections?", options: ["HTTP", "HTTPS", "FTP"], answer: "HTTPS" },
+                { question: "What does 'Phishing' refer to in cybersecurity?", options: ["A type of malware", "A hacking technique using fake emails or messages", "A type of firewall"], answer: "A hacking technique using fake emails or messages" },
+                { question: "Which of the following is the strongest password?", options: ["password123", "John1995", "T&4p$w0rD@!xY"], answer: "T&4p$w0rD@!xY" },
+                { question: "Which of the following should you NEVER share online?", options: ["Your full name", "Your favorite movie", "Your banking details"], answer: "Your banking details" },
+                { question: "What is Multi-Factor Authentication (MFA)?", options: ["Using a single strong password", "Using two or more security steps to verify identity", "A method to hack passwords"], answer: "Using two or more security steps to verify identity" },
+                { question: "Which of these is NOT a common cybersecurity threat?", options: ["Ransomware", "Spyware", "Firewall"], answer: "Firewall" },
+                { question: "What is the main purpose of a firewall?", options: ["To clean viruses from a computer", "To block unauthorized access to a network", "To store important passwords"], answer: "To block unauthorized access to a network" },
+                { question: "What does HTTPS stand for?", options: ["HyperText Transfer Protocol Secure", "High Technology Transfer Protocol System", "Hyperlink Transfer and Protection Service"], answer: "HyperText Transfer Protocol Secure" },
+                { question: "Which one of these is the safest way to store passwords?", options: ["Writing them down on a piece of paper", "Using the same password for all accounts", "Saving them in a password manager"], answer: "Saving them in a password manager" },
+                { question: "What is social engineering in cybersecurity?", options: ["A method of encrypting data", "Using social media to find hackers", "Manipulating people to give up confidential information"], answer: "Manipulating people to give up confidential information" },
+                { question: "What does a VPN do?", options: ["Protects your device from malware", "Encrypts your internet connection for privacy", "Blocks ads on websites"], answer: "Encrypts your internet connection for privacy" },
+                { question: "What type of attack floods a network or website with excessive traffic to crash it?", options: ["Ransomware", "DoS/DDoS Attack", "Phishing"], answer: "DoS/DDoS Attack" },
+                { question: "What is a zero-day attack?", options: ["An attack that lasts for zero days", "An attack that targets a software vulnerability before it is patched", "An attack that affects only specific websites"], answer: "An attack that targets a software vulnerability before it is patched" },
+                { question: "What does 'sandboxing' mean in cybersecurity?", options: ["A way to test suspicious files in a controlled environment", "A type of phishing attack", "A method of encrypting emails"], answer: "A way to test suspicious files in a controlled environment" },
+                { question: "What is the best way to stay protected from ransomware attacks?", options: ["Never update your software", "Click on unknown links carefully", "Regularly back up important data"], answer: "Regularly back up important data" },
+                { question: "What is the role of an Intrusion Detection System (IDS)?", options: ["Prevent cyber attacks", "Monitor and detect potential threats", "Encrypt data transmissions"], answer: "Monitor and detect potential threats" }
+            ];
+
+            // Select 20 random questions
+            let selectedQuestions = questions.sort(() => 0.5 - Math.random()).slice(0, 20);
+
+            // Render questions
+            selectedQuestions.forEach((q, index) => {
+                let questionHTML = `<div class='question'><h3>${index + 1}. ${q.question}</h3>`;
+                q.options.forEach(option => {
+                    questionHTML += `<label><input type='radio' name='q${index}' value='${option}'> ${option}</label>`;
+                });
+                questionHTML += `</div>`;
+                quizForm.innerHTML += questionHTML;
+            });
+
+            // Submit and score calculation
+            submitBtn.addEventListener("click", (event) => {
+                event.preventDefault();
+                let score = 0;
+                selectedQuestions.forEach((q, index) => {
+                    let selected = document.querySelector(`input[name='q${index}']:checked`);
+                    if (selected && selected.value === q.answer) {
+                        score++;
+                    }
+                });
+
+                scoreDisplay.textContent = `${score}`;
+                feedbackDisplay.textContent = score >= 16 ? "🎉 Excellent!" : score >= 10 ? "👍 Good job!" : "❌ Try again!";
+                resultContainer.classList.remove("hidden");
+            });
+        });
+    </script>
+</body>
+</html>

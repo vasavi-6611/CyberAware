@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Forum</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #007bff;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: vertical;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .post {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 5px solid #007bff;
+      border-radius: 5px;
+    }
+
+    .reply-section {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .reply {
+      background: #f1f1f1;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+
+    .user-label {
+      font-weight: bold;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💬 Cybersecurity Forum</h1>
+    <p style="text-align:center;">Discuss cybersecurity topics. Your posts are visible to everyone using this browser.</p>
+
+    <textarea id="postInput" placeholder="Start a discussion..."></textarea>
+    <button onclick="addPost()">Post</button>
+
+    <div id="posts"></div>
+  </div>
+
+  <script>
+    // Load posts from localStorage
+    function loadPosts() {
+      const posts = JSON.parse(localStorage.getItem("forumPosts")) || [];
+      document.getElementById("posts").innerHTML = "";
+      posts.forEach(post => displayPost(post));
+    }
+
+    function addPost() {
+      const text = document.getElementById("postInput").value.trim();
+      if (!text) return;
+
+      const post = {
+        id: Date.now(),
+        content: text,
+        replies: []
+      };
+
+      const posts = JSON.parse(localStorage.getItem("forumPosts")) || [];
+      posts.unshift(post);
+      localStorage.setItem("forumPosts", JSON.stringify(posts));
+
+      displayPost(post);
+      document.getElementById("postInput").value = "";
+    }
+
+    function displayPost(post) {
+      const postContainer = document.createElement("div");
+      postContainer.classList.add("post");
+      postContainer.id = `post-${post.id}`;
+
+      let html = `<div><span class="user-label">Anonymous</span><p>${post.content}</p></div>`;
+      html += `<textarea id="replyInput-${post.id}" placeholder="Write a reply..."></textarea>
+               <button onclick="addReply(${post.id})">Reply</button>
+               <div class="reply-section" id="replies-${post.id}">`;
+
+      post.replies.forEach(reply => {
+        html += `<div class="reply"><span class="user-label">Reply:</span> ${reply}</div>`;
+      });
+
+      html += `</div>`;
+      postContainer.innerHTML = html;
+      document.getElementById("posts").appendChild(postContainer);
+    }
+
+    function addReply(postId) {
+      const input = document.getElementById(`replyInput-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const posts = JSON.parse(localStorage.getItem("forumPosts")) || [];
+      const postIndex = posts.findIndex(p => p.id === postId);
+      if (postIndex === -1) return;
+
+      posts[postIndex].replies.push(text);
+      localStorage.setItem("forumPosts", JSON.stringify(posts));
+
+      const replySection = document.getElementById(`replies-${postId}`);
+      const replyDiv = document.createElement("div");
+      replyDiv.classList.add("reply");
+      replyDiv.innerHTML = `<span class="user-label">Reply:</span> ${text}`;
+      replySection.appendChild(replyDiv);
+      input.value = "";
+    }
+
+    window.onload = loadPosts;
+  </script>
+</body>
+</html>

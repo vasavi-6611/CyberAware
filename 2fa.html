@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2FA Guide</title>
+    <link rel="stylesheet" href="2fa.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Two-Factor Authentication (2FA) Guide</h1>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <input type="radio" id="tab1" name="tab-control" checked>
+            <input type="radio" id="tab2" name="tab-control">
+            <input type="radio" id="tab3" name="tab-control">
+            <input type="radio" id="tab4" name="tab-control">
+            <input type="radio" id="tab5" name="tab-control">
+
+            <ul>
+                <li><label for="tab1">Introduction</label></li>
+                <li><label for="tab2">Types</label></li>
+                <li><label for="tab3">Enable 2FA</label></li>
+                <li><label for="tab4">Using 2FA</label></li>
+                <li><label for="tab5">Best Practices</label></li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="content">
+                <section>
+                    <h2>What is 2FA?</h2>
+                    <p>Two-Factor Authentication (2FA) is a security process that requires users to verify their identity using two different forms of authentication.</p>
+                </section>
+                
+                <section>
+                    <h2>Types of 2FA</h2>
+                    <ul>
+                        <li><b>SMS-based:</b> One-time password sent via SMS.</li>
+                        <li><b>Email-based:</b> Code sent to the registered email.</li>
+                        <li><b>Authenticator Apps:</b> Apps like Google Authenticator generate codes.</li>
+                        <li><b>Hardware Security Keys:</b> Physical devices for authentication.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>How to Enable 2FA</h2>
+                    <ol>
+                        <li>Go to your account security settings.</li>
+                        <li>Select "Enable 2FA".</li>
+                        <li>Choose your preferred 2FA method.</li>
+                        <li>Verify using OTP or an Authenticator App.</li>
+                        <li>Save backup codes securely.</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>How to Use 2FA</h2>
+                    <p>When logging in:</p>
+                    <ul>
+                        <li>Enter your username and password.</li>
+                        <li>Enter the OTP received via SMS, Email, or Authenticator App.</li>
+                        <li>Click "Verify" to access your account.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Best Practices</h2>
+                    <ul>
+                        <li>Use Authenticator Apps instead of SMS.</li>
+                        <li>Store backup codes securely.</li>
+                        <li>Beware of phishing attempts.</li>
+                        <li>Enable 2FA for important accounts like banking and email.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

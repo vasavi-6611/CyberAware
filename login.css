@@ -1,0 +1,103 @@
+/* Reset some browser defaults */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('11.png');
+    background-size: cover;
+}
+
+/* Container for the login form */
+.login-container {
+    background: linear-gradient(to bottom right, rgba(170, 166, 166, 0.8), rgba(255, 255, 255, 0.5));
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+}
+
+/* Header styling */
+.login-box h2 {
+    font-size: 24px;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* Input field group */
+.input-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #555;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+}
+
+/* Remember me and Forgot password */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 1rem;
+}
+
+.options a {
+    color: #4c4c83;
+    text-decoration: none;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* Login button */
+.login-button {
+    width: 100%;
+    background-color: #4c4c83;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-button:hover {
+    background-color: #333366;
+}
+
+/* Register link */
+.register-link {
+    margin-top: 1rem;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #1e1e84;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
